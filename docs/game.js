@@ -222,7 +222,10 @@ function renderSafety(reset=true){
   const a=data().adventures[state.step];
   setHeading(`${ui('situation')} ${state.step+1} ${ui('of')} 7`,a.question,ui('safetyInstruction'),a.icon);
   progress(state.step+(state.solved?1:0),7);
-  $('activityContent').innerHTML=`<div class="answer-grid">${a.answers.map((option,index)=>`<button class="answer-card ${state.solved&&option.correct?'correct':''}" type="button" data-answer="${index}" ${state.solved?'disabled':''} aria-label="${option.voice}"><span class="answer-icon" aria-hidden="true">${option.icon}</span><strong>${option.label}</strong></button>`).join('')}</div>`;
+  $('activityContent').innerHTML=`<div class="answer-grid">${a.answers.map((option,index)=>{
+    const icon=option.image ? `<img src="assets/${option.image}.svg" alt="">` : option.icon;
+    return `<button class="answer-card ${state.solved&&option.correct?'correct':''}" type="button" data-answer="${index}" ${state.solved?'disabled':''} aria-label="${option.voice}"><span class="answer-icon" aria-hidden="true">${icon}</span><strong>${option.label}</strong></button>`;
+  }).join('')}</div>`;
   $('activityContent').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>chooseSafety(Number(button.dataset.answer),button)));
   if(state.solved){$('explanation').textContent=a.praise;$('explanation').className='explanation good';setNext(state.step===6?ui('finish'):ui('next'),()=>{if(state.step===6)finishLevel();else{state.step++;renderSafety();}});}
   sceneSpeech();window.scrollTo(0,0);
@@ -351,7 +354,7 @@ function flipMemory(index,button){
 }
 
 function prepareStage(stage, kicker, done, total){
-  if(!/^(forest|riverbank|shallows|twilight-forest)\.png$/.test(stage.background))throw new Error('Unexpected stage background');
+  if(!/^(forest|riverbank|shallows|twilight-forest)\.webp$/.test(stage.background))throw new Error('Unexpected stage background');
   $('stageWorld').style.backgroundImage=`url('assets/${stage.background}')`;
   $('stageKicker').textContent=kicker;
   $('stageTitle').textContent=stage.title;
@@ -383,7 +386,7 @@ function renderForestAnimals(announce=true){
   $('stagePlayfield').innerHTML=`<div class="animal-field">${state.stageOrder.map((id,index)=>{
     const animal=catalog[id],found=state.foundForest.has(id),excluded=state.excludedForest.has(id);
     const [x,y,rotation]=ANIMAL_SPOTS[index];
-    return `<button class="world-animal ${found?'found':''} ${excluded?'ruled-out':''}" type="button" data-forest-animal="${id}" style="--x:${x}%;--y:${y}%;--rotation:${rotation}deg" ${found||excluded?'disabled':''} aria-label="${animal.name}"><img src="assets/animals/${ANIMAL_IMAGES[id]}.png" alt="" draggable="false"></button>`;
+    return `<button class="world-animal ${found?'found':''} ${excluded?'ruled-out':''}" type="button" data-forest-animal="${id}" style="--x:${x}%;--y:${y}%;--rotation:${rotation}deg" ${found||excluded?'disabled':''} aria-label="${animal.name}"><img src="assets/animals/${ANIMAL_IMAGES[id]}.webp" alt="" draggable="false"></button>`;
   }).join('')}</div>`;
   $('stagePlayfield').querySelectorAll('[data-forest-animal]').forEach(button=>button.addEventListener('click',()=>{
     const id=Number(button.dataset.forestAnimal),animal=catalog[id];
@@ -419,6 +422,7 @@ function acceptRecycling(id,targetId,stage,catalog){
 }
 
 function flyToTarget(button,target,done){
+  if(button.classList.contains('image-fallback')||target.classList.contains('image-fallback')){done();return;}
   const image=button.querySelector('img');
   const from=image.getBoundingClientRect(),to=target.getBoundingClientRect();
   if(!image.animate||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){done();return;}
@@ -479,10 +483,10 @@ function renderRecycling(announce=true){
   $('stagePlayfield').classList.toggle('has-nature',manual&&stage.itemIds.some(id=>catalog[id].bin==='nature'));
   $('stagePlayfield').innerHTML=`<div class="world-bins">${bins.map(bin=>{
     const count=stage.itemIds.filter(id=>catalog[id].bin===bin.id&&state.sortedTrash.has(id)).length;
-    return `<button class="world-bin bin-${bin.color}" type="button" data-bin="${bin.id}" ${manual?'':'disabled'} aria-label="${bin.name}"><img src="assets/bins/${bin.id}.png" alt="" draggable="false"><span class="bin-contents" aria-hidden="true">${'⭐'.repeat(count)}</span></button>`;
+    return `<button class="world-bin bin-${bin.color}" type="button" data-bin="${bin.id}" ${manual?'':'disabled'} aria-label="${bin.name}"><img src="assets/bins/${bin.id}.webp" alt="" draggable="false"><span class="bin-contents" aria-hidden="true">${'⭐'.repeat(count)}</span></button>`;
   }).join('')}</div>${manual&&stage.itemIds.some(id=>catalog[id].bin==='nature')?`<button class="nature-zone" type="button" data-nature="nature" aria-label="${ui('natureZone')}"><span aria-hidden="true">🌿🐚</span></button>`:''}<div class="litter-field">${state.stageOrder.map((id,index)=>{
     const item=catalog[id],done=state.sortedTrash.has(id),[x,y,rotation]=LITTER_SPOTS[index];
-    return `<button class="world-litter ${item.bin==='nature'?'nature-item':''} ${done?(item.bin==='nature'?'protected':'sorted'):''}" type="button" data-trash="${id}" style="--x:${x}%;--y:${y}%;--rotation:${rotation}deg" ${done?'disabled':''} aria-label="${item.name}"><img src="assets/litter/${LITTER_IMAGES[id]}.png" alt="" draggable="false"></button>`;
+    return `<button class="world-litter ${item.bin==='nature'?'nature-item':''} ${done?(item.bin==='nature'?'protected':'sorted'):''}" type="button" data-trash="${id}" style="--x:${x}%;--y:${y}%;--rotation:${rotation}deg" ${done?'disabled':''} aria-label="${item.name}"><img src="assets/litter/${LITTER_IMAGES[id]}.webp" alt="" draggable="false"></button>`;
   }).join('')}</div>`;
   $('stagePlayfield').querySelectorAll('[data-trash]').forEach(button=>{
     const id=Number(button.dataset.trash),item=catalog[id];
@@ -510,6 +514,22 @@ function renderRecycling(announce=true){
     }));
   }
   completeStage(state.sortedTrash.size,stage.itemIds.length);
+  for(const img of $('stagePlayfield').querySelectorAll('img')){
+    const button=img.closest('button');
+    img.onerror=()=>{
+      if(!img.dataset.retried){
+        img.dataset.retried='true';
+        img.src+='?retry=1';
+        return;
+      }
+      img.onerror=null;
+      const bin=bins.find(b=>b.id===button.dataset.bin);
+      const item=bin||catalog[Number(button.dataset.trash)];
+      img.hidden=true;
+      button.insertAdjacentText('afterbegin',item.icon);
+      button.classList.add('image-fallback');
+    };
+  }
   if(announce)sceneSpeech();
 }
 

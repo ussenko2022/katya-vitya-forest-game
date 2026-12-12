@@ -143,6 +143,13 @@ def request_audio(key: str, model: str, voice: str, locale: str, role: str, text
             temporary.replace(target)
             return
         except HTTPError as error:
+            if error.code == 429:
+                try:
+                    details = json.loads(error.read()).get("error", {})
+                    if details.get("code") in ("insufficient_quota", "credit_balance_exhausted"):
+                        raise RuntimeError("Speech API 429: check account balance") from error
+                except (ValueError, AttributeError):
+                    pass
             if error.code not in (429, 500, 502, 503, 504) or attempt == 4:
                 raise RuntimeError(f"Speech API HTTP {error.code}; check API access and quota") from error
             time.sleep(min(20, 2 ** attempt + 1))

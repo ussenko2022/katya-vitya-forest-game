@@ -45,7 +45,7 @@ def verify() -> None:
         if source["bin"] != "nature":
             assert source.get("sortPraise") and target.get("sortPraise")
     assert len(ru["recyclingStages"]) == len(kk["recyclingStages"]) == 3
-    assert [stage["background"] for stage in ru["recyclingStages"]] == ["forest.png", "riverbank.png", "shallows.png"]
+    assert [stage["background"] for stage in ru["recyclingStages"]] == ["forest.webp", "riverbank.webp", "shallows.webp"]
     for source, target in zip(ru["recyclingStages"], kk["recyclingStages"]):
         assert source["itemIds"] == target["itemIds"]
         assert source["binIds"] == target["binIds"]
@@ -78,17 +78,17 @@ def verify() -> None:
     public = ROOT / "docs"
     assert (public / "index.html").is_file()
     page = (ROOT / "dist" / "index.html").read_text(encoding="utf-8")
-    assert 'id="stageKatya" aria-hidden="true"><img src="assets/katya-stage.png"' in page
-    assert 'id="stageVitya" aria-hidden="true"><img src="assets/vitya-stage.png"' in page
+    assert 'id="stageKatya" aria-hidden="true"><img src="assets/katya-stage.webp"' in page
+    assert 'id="stageVitya" aria-hidden="true"><img src="assets/vitya-stage.webp"' in page
     assert not (public / ".env").exists()
     assert not any(path.name.startswith(".env") for path in public.rglob("*"))
     for name in ("index.html", "style.css", "game.js", "content.js", "voice-map.js"):
         assert (ROOT / "dist" / name).read_bytes() == (public / name).read_bytes(), f"Public {name} is stale"
-    for name in ("forest.png", "riverbank.png", "shallows.png", "twilight-forest.png", "katya-stage.png", "vitya-stage.png"):
+    for name in ("forest.webp", "riverbank.webp", "shallows.webp", "twilight-forest.webp", "katya-stage.webp", "vitya-stage.webp"):
         assert (ROOT / "dist" / "assets" / name).read_bytes() == (public / "assets" / name).read_bytes(), f"Public asset {name} is stale"
     for folder, names in (("animals", ANIMALS), ("bins", BINS), ("litter", LITTER)):
         for name in names:
-            asset = Path("assets") / folder / f"{name}.png"
+            asset = Path("assets") / folder / f"{name}.webp"
             assert (ROOT / "dist" / asset).read_bytes() == (public / asset).read_bytes(), f"Public asset {asset} is stale"
     assert not (public / "assets" / "heroes-stage.png").exists(), "Obsolete shared character sprite remains public"
     print(f"Verified 8 levels, 2 locales, 32 visual sprites, {count} voice clips and public docs/ without .env.")

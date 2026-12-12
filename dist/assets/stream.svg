@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138 120">
+<defs><linearGradient id="water" x2="0" y2="1"><stop stop-color="#8cf4ff"/><stop offset="1" stop-color="#0088df"/></linearGradient></defs>
+<rect x="3" y="6" width="132" height="110" rx="28" fill="#bcecff"/>
+<path fill="#519738" d="M3 57Q29 27 74 49Q114 29 135 47v41q0 28-28 28H31Q3 116 3 88Z"/>
+<path fill="#a3dc48" d="M3 66q56-25 132-9v31q0 28-28 28H31Q3 116 3 88Z"/>
+<path fill="url(#water)" d="M72 47q-59 13-6 22t-47 44q9 4 20 3h66q63-35-17-49T85 47Z"/>
+<path stroke="white" stroke-width="3" stroke-linecap="round" fill="none" d="M64 54q-17 5 1 9m15 13q36 6 5 17m-25 12 14-5"/>
+<path fill="#136545" d="M15 56 28 34h-7L33 12l12 22h-6l13 19Zm77-12 10-16h-4l9-15 10 15h-5l12 19Z"/>
+<g fill="#718880"><ellipse cx="34" cy="81" rx="13" ry="8"/><ellipse cx="16" cy="90" rx="8" ry="5"/><ellipse cx="117" cy="67" rx="9" ry="6"/></g>
+</svg>

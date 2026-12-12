@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d3b31">
   <meta name="description" content="Восемь развивающих лесных игр с Катей и Витей для детей от 2 до 5 лет">
-  <title>Катя и Витя в лесу — восемь игр</title>
-  <link rel="stylesheet" href="style.css?v=1.4.0">
-  <script src="content.js?v=1.4.0" defer></script>
-  <script src="voice-map.js?v=1.4.0" defer></script>
-  <script src="game.js?v=1.4.0" defer></script>
+  <title>Приключения Кати и Вити в лесу — восемь игр</title>
+  <link rel="stylesheet" href="style.css?v=1.4.1">
+  <script src="content.js?v=1.4.1" defer></script>
+  <script src="voice-map.js?v=1.4.1" defer></script>
+  <script src="game.js?v=1.4.1" defer></script>
 </head>
 <body>
   <main class="app" id="app">
     <header class="topbar">
-      <div class="brand"><span class="brand-icon" aria-hidden="true">🌲</span><div><small>Играем и учимся</small><strong>Катя и Витя в лесу</strong></div></div>
+      <div class="brand"><span class="brand-icon" aria-hidden="true">🌲</span><div><small>Играем и учимся</small><strong>Приключения Кати и Вити в лесу</strong></div></div>
       <div class="top-actions">
         <label class="select-wrap"><span class="control-label" id="languageLabel">Язык</span><select id="languageSelect" aria-label="Язык игры"><option value="ru">🇷🇺 Русский</option><option value="kk">🇰🇿 Қазақша</option></select></label>
         <label class="select-wrap"><span class="control-label" id="voiceLabel">Озвучка</span><select id="voiceSelect" aria-label="Способ озвучки"><option value="female">👩 Женский голос</option><option value="male">👨 Мужской голос</option><option value="browser">🤖♀ Браузер</option></select></label>
@@ -26,8 +26,8 @@
 
     <section class="menu-screen" id="menuScreen" aria-labelledby="menuTitle">
       <div class="menu-hero">
-        <div class="menu-copy"><span class="kicker">8 ИГР ДЛЯ МАЛЕНЬКИХ ИССЛЕДОВАТЕЛЕЙ</span><h1 id="menuTitle">Лесные приключения<br>Кати и Вити</h1><p>Выбери игру и отправляйся по тропинке!</p></div>
-        <img src="assets/katya-vitya.png" alt="Катя и Витя зовут играть">
+        <div class="menu-copy"><span class="kicker">8 ИГР ДЛЯ МАЛЕНЬКИХ ИССЛЕДОВАТЕЛЕЙ</span><h1 id="menuTitle">Приключения Кати и Вити в лесу</h1><p>Проверь, что ты запомнил</p></div>
+        <img src="assets/katya-vitya.webp" alt="Катя и Витя зовут играть">
       </div>
       <div class="level-grid" id="levelGrid" aria-label="Выбор уровня"></div>
       <p class="menu-hint" id="menuHint">Задания и ответы можно слушать. Играйте вместе со взрослым.</p>
@@ -40,7 +40,7 @@
         <div class="level-badge" id="levelBadge"></div>
         <div class="scene-progress" id="sceneProgress" aria-live="polite"></div>
         <div class="scene-illustration" id="sceneIllustration" aria-hidden="true"></div>
-        <img class="scene-heroes" id="sceneHeroes" src="assets/katya-vitya.png" alt="Катя и Витя">
+        <img class="scene-heroes" id="sceneHeroes" src="assets/katya-vitya.webp" alt="Катя и Витя">
         <div class="speech-bubble" id="speechBubble" aria-live="polite">Помоги нам!</div>
       </div>
       <div class="activity-panel">
@@ -59,8 +59,8 @@
             <div class="stage-heading"><span class="stage-kicker" id="stageKicker"></span><h2 id="stageTitle"></h2><p id="stagePrompt"></p></div>
             <div class="stage-controls"><span class="stage-counter" id="stageCounter"></span><div class="stage-progress" id="stageProgress" aria-live="polite"></div><button class="stage-listen" id="stageListenButton" type="button">🔊 <span>Слушать</span></button></div>
           </div>
-          <div class="stage-character katya" id="stageKatya" aria-hidden="true"><img src="assets/katya-stage.png" alt=""></div>
-          <div class="stage-character vitya" id="stageVitya" aria-hidden="true"><img src="assets/vitya-stage.png" alt=""></div>
+          <div class="stage-character katya" id="stageKatya" aria-hidden="true"><img src="assets/katya-stage.webp" alt=""></div>
+          <div class="stage-character vitya" id="stageVitya" aria-hidden="true"><img src="assets/vitya-stage.webp" alt=""></div>
           <div class="stage-playfield" id="stagePlayfield"></div>
           <div class="stage-bubble" id="stageBubble" aria-hidden="true">Помоги нам!</div>
           <div class="stage-feedback" id="stageFeedback" role="status" aria-live="polite"></div>
@@ -78,7 +78,7 @@
         <div class="ending-stars" aria-hidden="true">🌟 🌟 🌟</div>
         <h2 id="endingTitle">Ура!</h2>
         <p id="endingText"></p>
-        <img src="assets/katya-vitya.png" alt="Катя и Витя радуются">
+        <img src="assets/katya-vitya.webp" alt="Катя и Витя радуются">
         <button class="primary-button" id="endingMenuButton" type="button">⌂ Выбрать игру</button>
         <button class="secondary-button" id="replayButton" type="button">↻ Ещё раз</button>
       </div>

@@ -52,7 +52,7 @@ class LocalOnlyHandler(SimpleHTTPRequestHandler):
 class Launcher(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
-        self.title("Катя и Витя в лесу — запускатор")
+        self.title("Приключения Кати и Вити в лесу — запускатор")
         self.geometry("620x420")
         self.minsize(550, 390)
         self.configure(bg="#eaf5df")
@@ -68,7 +68,7 @@ class Launcher(tk.Tk):
         _, current_model, current_voices = settings()
         frame = ttk.Frame(self, padding=22)
         frame.pack(fill="both", expand=True, padx=14, pady=14)
-        ttk.Label(frame, text="🌲 Катя и Витя в лесу", font=("Segoe UI", 19, "bold")).pack(anchor="w")
+        ttk.Label(frame, text="🌲 Приключения Кати и Вити в лесу", font=("Segoe UI", 19, "bold")).pack(anchor="w")
         ttk.Label(frame, text="Локальная игра и управление озвучкой", font=("Segoe UI", 10)).pack(anchor="w", pady=(0, 16))
 
         ttk.Button(frame, text="▶ Открыть игру в браузере", command=self._open_game).pack(fill="x", ipady=8)
